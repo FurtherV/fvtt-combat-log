@@ -1,5 +1,10 @@
 {
   "FURTHERV-COMBAT-LOG": {
-    "viewCombatLog": "View Combat Log"
+    "SETTINGS": {
+      "enableTurnSummary": {
+        "name": "Enable Turn Summary",
+        "hint": "Adds a small panel in the chat log that summarizes combat rolls of the current turn."
+      }
+    }
   }
 }

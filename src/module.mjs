@@ -1,53 +1,81 @@
 import "./less/furtherv-combat-log.less";
-import { CombatLog } from "./scripts/applications/combat-log.mjs";
-import { LANG_ID, TEMPLATES_FOLDER } from "./scripts/constants.mjs";
+import { registerSettings } from "./scripts/settings.mjs";
+import { CombatTurnSummary } from "./scripts/combat-turn-summary.mjs";
+import { FLAGS, MODULE_ID } from "./scripts/constants.mjs";
 
 /* -------------------------------------------- */
 /*            Module Initialization             */
 /* -------------------------------------------- */
 
 Hooks.once("init", onInit);
-Hooks.once("renderPlayers", onRenderPlayers);
+Hooks.on("renderChatLog", onRenderChatLog);
+Hooks.on("createCombat", onCreateCombat);
+Hooks.on("updateCombat", onUpdateCombat);
+Hooks.on("deleteCombat", onDeleteCombat);
+Hooks.on("combatTurnChange", onCombatTurnChange);
 Hooks.on("createChatMessage", onCreateChatMessage);
 Hooks.on("updateChatMessage", onUpdateChatMessage);
 Hooks.on("deleteChatMessage", onDeleteChatMessage);
 
 function onInit() {
-  CONFIG.ui.combatlog = CombatLog;
-  foundry.applications.handlebars.loadTemplates(["combat-log.hbs", "combat-log-footer.hbs"].map((x) => `${TEMPLATES_FOLDER}/${x}`));
-}
-
-function onCreateChatMessage(message, options, userId) {
-  /** @type {CombatLog} */
-  const combatlog = ui.combatlog;
-  combatlog._triggerAutoRefresh();
-}
-
-function onUpdateChatMessage() {
-  /** @type {CombatLog} */
-  const combatlog = ui.combatlog;
-  combatlog._triggerAutoRefresh();
-}
-
-function onDeleteChatMessage() {
-  /** @type {CombatLog} */
-  const combatlog = ui.combatlog;
-  combatlog._triggerAutoRefresh();
+  registerSettings();
+  CONFIG.ui.combatTurnSummary = CombatTurnSummary;
 }
 
 /**
- * Hook function for injecting an element on the hotbar.
- * @param {Players} players       The Players application.
- * @param {HTMLElement} element   The aside element.
- * @param {object} context        Rendering context.
- * @param {object} options        Rendering options.
+ * @param {ChatLog} app
+ * @param {HTMLElement} html
+ * @param {Object} context
+ * @param {Object} options
  */
-function onRenderPlayers(players, element, context, options) {
-  const button = foundry.utils.parseHTML(`
-  <button id="view-combat-log" class="faded-ui" type="button" data-action="viewCombatLog">
-    <i class="fa-solid fa-sword"></i>
-    ${game.i18n.localize(LANG_ID + ".viewCombatLog")}
-  </button>`);
-  button.addEventListener("click", () => ui.combatlog.render({ force: true }));
-  element.insertAdjacentElement("beforebegin", button);
+function onRenderChatLog(app, html, context, options) {
+  if (app.isPopout) return;
+  if (!options.isFirstRender) return;
+
+  const templateElement = document.createElement("template");
+  templateElement.id = CONFIG.ui.combatTurnSummary.DEFAULT_OPTIONS.id;
+
+  const chatForm = html.querySelector(".chat-form");
+  chatForm.insertAdjacentElement("beforebegin", templateElement);
+
+  ui.combatTurnSummary.render({ force: true });
+}
+
+function onCreateCombat(document, options, userId) {
+  ui.combatTurnSummary.render();
+}
+
+function onUpdateCombat(document, changed, options, userId) {
+  ui.combatTurnSummary.render();
+}
+
+function onDeleteCombat(document, options, userId) {
+  ui.combatTurnSummary.render();
+}
+
+/**
+ *
+ * @param {foundry.documents.Combat} combat
+ * @param {import("@client/documents/_types.mjs").CombatHistoryData} prior
+ * @param {import("@client/documents/_types.mjs").CombatHistoryData} current
+ */
+async function onCombatTurnChange(combat, prior, current) {
+  if ((prior.turn === current.turn) && (prior.round === current.round)) return;
+
+  if (game.user.isActiveGM)
+    await combat.setFlag(MODULE_ID, FLAGS.ROUND_START, Date.now());
+
+  ui.combatTurnSummary.render();
+}
+
+function onCreateChatMessage(document, options, userId) {
+  ui.combatTurnSummary.render();
+}
+
+function onUpdateChatMessage(document, changed, options, userId) {
+  ui.combatTurnSummary.render();
+}
+
+function onDeleteChatMessage(document, options, userId) {
+  ui.combatTurnSummary.render();
 }

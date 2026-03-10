@@ -1,0 +1,23 @@
+<section>
+  <section class="attack">
+    <label>Attack:</label>
+    <ul class="rolls">
+      {{#each attackRolls}}
+      <li class="roll {{this.cssClass}}" data-tooltip="{{this.tooltip}}">
+        {{this.total}}
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  <section class="damage">
+    <label>Damage:</label>
+    <ul class="rolls">
+      {{#each damageRolls}}
+      <li class="roll {{this.cssClass}}" data-tooltip="{{this.tooltip}} {{this.type}}">
+        <span>{{this.total}}</span>
+        <img src="systems/dnd5e/icons/svg/damage/{{this.type}}.svg" alt="{{this.type}}" style="">
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+</section>
