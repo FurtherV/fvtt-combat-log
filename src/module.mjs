@@ -106,7 +106,7 @@ function onGetChatMessageContextOptions(application, menuItems) {
 
   menuItems.push({
     name: "Update Targets",
-    icon: `<i class="fa fa-bullseye"></i>`,
+    icon: `<i class="fa-solid fa-bullseye"></i>`,
     group: MODULE_ID,
     condition: (li) => {
       const msg = game.messages.get(li.dataset.messageId);
@@ -128,7 +128,7 @@ function onGetChatMessageContextOptions(application, menuItems) {
 
   menuItems.push({
     name: "Select All Targets",
-    icon: `<i class="fa fa-bullseye"></i>`,
+    icon: `<i class="fa-solid fa-bullseye"></i>`,
     group: MODULE_ID,
     condition: (li) => {
       const msg = game.messages.get(li.dataset.messageId);
@@ -190,7 +190,7 @@ function onGetChatMessageContextOptions(application, menuItems) {
 
   menuItems.push({
     name: "Select Saved Targets",
-    icon: `<i class="fa fa-bullseye"></i>`,
+    icon: `<i class="fa-solid fa-bullseye"></i>`,
     group: MODULE_ID,
     condition: (li) => {
       const msg = game.messages.get(li.dataset.messageId);
@@ -205,7 +205,7 @@ function onGetChatMessageContextOptions(application, menuItems) {
 
   menuItems.push({
     name: "Select Failed Targets",
-    icon: `<i class="fa fa-bullseye"></i>`,
+    icon: `<i class="fa-solid fa-bullseye"></i>`,
     group: MODULE_ID,
     condition: (li) => {
       const msg = game.messages.get(li.dataset.messageId);
@@ -217,6 +217,4 @@ function onGetChatMessageContextOptions(application, menuItems) {
     },
     callback: (li) => selectSaveTargets(li, "failure"),
   });
-
-  console.debug("DEBUG", application, menuItems);
 }
