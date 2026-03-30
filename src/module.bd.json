@@ -1,9 +1,9 @@
 {
-  "id": "furtherv-combat-log",
+  "id": "furtherv-combat-helper",
   "version": "1.0.0",
-  "title": "FurtherV's Combat Log",
+  "title": "FurtherV's Combat Helper",
   "description": "Adds a nicely formatted and readable combat log, so you know exactly what happened at a glance! ",
-  "projectUrl": "https://github.com/FurtherV/fvtt-combat-log",
+  "projectUrl": "https://github.com/FurtherV/furtherv-combat-helper",
   "entryPoints": {
     "main": "module.mjs",
     "lang": "static/lang/**",
@@ -12,8 +12,8 @@
   "package": {
     "create": false,
     "name": "module",
-    "download": "https://github.com/FurtherV/fvtt-combat-log/releases/download/%config.version%/%config.package.name%.zip",
-    "manifest": "https://github.com/FurtherV/fvtt-combat-log/releases/latest/download/module.json"
+    "download": "https://github.com/FurtherV/furtherv-combat-helper/releases/download/%config.version%/%config.package.name%.zip",
+    "manifest": "https://github.com/FurtherV/furtherv-combat-helper/releases/latest/download/module.json"
   },
   "dest": "../dist",
   "static": [

@@ -1,4 +1,4 @@
-import { FLAGS, MODULE_ABBREVIATION, MODULE_ID, TEMPLATES_FOLDER } from "./constants.mjs";
+import { FLAGS, MODULE_ID, TEMPLATES_FOLDER } from "./constants.mjs";
 
 const { Application, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -41,11 +41,13 @@ export class CombatTurnSummary extends HandlebarsApplicationMixin(Application) {
   }
 
   get combatStarted() {
-    return game.combat?.started;
+    return game.combat?.started && (game.combat?.combatant != null);
   }
 
   /** @inheritDoc */
-  async _prepareContext(options) {
+  async _preparePartContext(partId, context, options) {
+    if (!this.combatStarted) return context;
+
     const roundStart = game.combat.getFlag(MODULE_ID, FLAGS.ROUND_START) ?? 0;
 
     const relevantMessages = game.messages.filter(x =>
@@ -80,10 +82,16 @@ export class CombatTurnSummary extends HandlebarsApplicationMixin(Application) {
       });
     });
 
-    return {
-      attackRolls: attackRolls,
-      damageRolls: damageRolls,
-    };
+    context.attackRolls = attackRolls;
+    context.damageRolls = damageRolls;
+
+    return context;
+  }
+
+  /** @inheritdoc */
+  _configureRenderParts(options) {
+    if (!this.combatStarted) return {};
+    return super._configureRenderParts();
   }
 
   /** @inheritDoc */

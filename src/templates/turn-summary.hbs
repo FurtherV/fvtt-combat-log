@@ -1,6 +1,6 @@
 <section>
   <section class="attack">
-    <label>Attack:</label>
+    <label>Attack Rolls:</label>
     <ul class="rolls">
       {{#each attackRolls}}
       <li class="roll {{this.cssClass}}" data-tooltip="{{this.tooltip}}">
@@ -10,7 +10,7 @@
     </ul>
   </section>
   <section class="damage">
-    <label>Damage:</label>
+    <label>Damage Rolls:</label>
     <ul class="rolls">
       {{#each damageRolls}}
       <li class="roll {{this.cssClass}}" data-tooltip="{{this.tooltip}} {{this.type}}">

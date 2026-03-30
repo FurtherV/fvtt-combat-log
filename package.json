@@ -1,7 +1,7 @@
 {
-  "name": "furtherv-combat-log",
+  "name": "furtherv-combat-helper",
   "version": "1.0.0",
-  "description": "FurtherV's Combat Log",
+  "description": "FurtherV's Combat Helper",
   "author": "FurtherV",
   "scripts": {
     "build": "rollup -c node:rollup-config-badger-den --config-den src/module:release --config-pack",
