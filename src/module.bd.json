@@ -1,8 +1,8 @@
 {
   "id": "furtherv-combat-helper",
-  "version": "1.0.0",
+  "version": "13.2.0",
   "title": "FurtherV's Combat Helper",
-  "description": "Adds a nicely formatted and readable combat log, so you know exactly what happened at a glance! ",
+  "description": "Useful utilities to speed up combat and help the GM!",
   "projectUrl": "https://github.com/FurtherV/furtherv-combat-helper",
   "entryPoints": {
     "main": "module.mjs",
@@ -44,9 +44,9 @@
     ],
     "systems": {
       "dnd5e": [
-        "5.0.0",
-        "5.0.3",
-        "5.9.9"
+        "5.2.0",
+        "5.2.5",
+        "5.2.9"
       ]
     }
   },
